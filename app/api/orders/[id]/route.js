@@ -6,6 +6,30 @@ import { updateOrderStatusSchema } from "@/validators/order";
 import Order from "@/models/Order";
 import Product from "@/models/Product";
 
+// GET /api/orders/:id  (customer: own order, admin: any order)
+export async function GET(request, { params }) {
+  try {
+    await connectDB();
+
+    const { user, error: authError } = await requireUser();
+    if (authError) return authError;
+
+    const { id } = await params;
+    if (!mongoose.isValidObjectId(id)) return error("Invalid order id", 400);
+
+    const filter = user.role === "admin"
+      ? { _id: id }
+      : { _id: id, user: user._id };
+    const order = await Order.findOne(filter).lean();
+    if (!order) return error("Order not found", 404);
+
+    return success(order);
+  } catch (err) {
+    console.error("GET /api/orders/[id]", err);
+    return error("Something went wrong", 500);
+  }
+}
+
 // PATCH /api/orders/:id  (admin) — update status
 export async function PATCH(request, { params }) {
   try {

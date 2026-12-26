@@ -45,7 +45,7 @@ export default function OrderStatusSelect({ id, status }) {
         value={value}
         onChange={handleChange}
         disabled={saving || locked}
-        className="rounded-md border border-gray-300 px-2 py-1 text-sm capitalize disabled:bg-gray-100"
+        className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-semibold capitalize text-gray-700 outline-none focus:border-brand focus:bg-white disabled:bg-gray-100"
       >
         {STATUSES.map((s) => (
           <option key={s} value={s}>

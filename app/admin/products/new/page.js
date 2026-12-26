@@ -6,7 +6,10 @@ export default async function NewProductPage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">Add product</h2>
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">Catalog</p>
+        <h2 className="mt-1 text-2xl font-bold tracking-tight text-gray-950">Add product</h2>
+      </div>
       <ProductForm />
     </div>
   );

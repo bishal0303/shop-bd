@@ -27,7 +27,7 @@ export default function DeleteProductButton({ id, name }) {
     <button
       onClick={handleDelete}
       disabled={deleting}
-      className="rounded-md border border-red-300 px-2 py-1 text-red-600 hover:bg-red-50 disabled:opacity-50"
+      className="rounded-lg border border-red-100 px-3 py-1.5 text-xs font-semibold text-red-700 hover:border-red-200 hover:bg-red-50 disabled:opacity-50"
     >
       {deleting ? "Deleting..." : "Delete"}
     </button>

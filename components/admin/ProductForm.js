@@ -79,20 +79,20 @@ export default function ProductForm({ product }) {
     }
   }
 
-  const input = "w-full rounded-md border border-gray-300 px-3 py-2";
+  const input = "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition focus:border-brand focus:bg-white focus:ring-4 focus:ring-green-900/5";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-xl space-y-4 rounded-lg border border-gray-200 bg-white p-6"
+      className="max-w-2xl space-y-5 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm sm:p-7"
     >
       <label className="block space-y-1 text-sm">
-        <span className="font-medium">Name</span>
+        <span className="font-semibold text-gray-700">Name</span>
         <input type="text" value={form.name} onChange={set("name")} className={input} required />
       </label>
 
       <label className="block space-y-1 text-sm">
-        <span className="font-medium">Description</span>
+        <span className="font-semibold text-gray-700">Description</span>
         <textarea
           rows={4}
           value={form.description}
@@ -104,7 +104,7 @@ export default function ProductForm({ product }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block space-y-1 text-sm">
-          <span className="font-medium">Price (BDT)</span>
+          <span className="font-semibold text-gray-700">Price (BDT)</span>
           <input
             type="number"
             min="0"
@@ -116,7 +116,7 @@ export default function ProductForm({ product }) {
           />
         </label>
         <label className="block space-y-1 text-sm">
-          <span className="font-medium">Stock</span>
+          <span className="font-semibold text-gray-700">Stock</span>
           <input
             type="number"
             min="0"
@@ -130,7 +130,7 @@ export default function ProductForm({ product }) {
       </div>
 
       <label className="block space-y-1 text-sm">
-        <span className="font-medium">Category</span>
+        <span className="font-semibold text-gray-700">Category</span>
         <select value={form.category} onChange={set("category")} className={`${input} capitalize`}>
           {/* Keep an existing category that is not in the list */}
           {!CATEGORIES.includes(form.category) && form.category && (
@@ -145,30 +145,30 @@ export default function ProductForm({ product }) {
       </label>
 
       <label className="block space-y-1 text-sm">
-        <span className="font-medium">Image URL</span>
+        <span className="font-semibold text-gray-700">Image URL</span>
         <input type="url" value={form.image} onChange={set("image")} className={input} required />
       </label>
       {form.image && (
-        <img src={form.image} alt="Preview" className="h-24 w-24 rounded object-cover" />
+        <img src={form.image} alt="Preview" className="h-28 w-28 rounded-2xl bg-gray-100 object-cover" />
       )}
 
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={form.isActive} onChange={set("isActive")} />
+      <label className="flex items-center gap-3 rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-700">
+        <input type="checkbox" checked={form.isActive} onChange={set("isActive")} className="h-4 w-4 accent-[#176b4d]" />
         <span>Active (visible in store)</span>
       </label>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
       <div className="flex gap-3">
         <button
           disabled={submitting}
-          className="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-xl bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
         >
           {submitting ? "Saving..." : isEdit ? "Save changes" : "Add product"}
         </button>
         <Link
           href="/admin/products"
-          className="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100"
+          className="rounded-xl border border-gray-200 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-50"
         >
           Cancel
         </Link>

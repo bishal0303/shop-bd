@@ -110,3 +110,4 @@ OrderItem * ──── 1 Product   (items.product → products._id, ObjectId r
 7. **Customers** can only see their own orders. Admins can see all orders.
 8. **Product delete:** past orders are unaffected because items are snapshots.
 9. **Cart** is stored in browser localStorage, not in the database.
+10. **Invoices:** available only after an order status becomes `delivered`. Invoice content is generated from the saved order snapshot and can be printed or saved as PDF from the browser.

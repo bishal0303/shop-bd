@@ -35,22 +35,27 @@ async function ProductDetails({ params }) {
   };
 
   return (
-    <div className="space-y-4">
-      <Link href="/" className="text-sm text-blue-600 hover:underline">
-        &larr; Back to products
+    <div className="space-y-6">
+      <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-brand">
+        <span aria-hidden="true">&larr;</span> Back to collection
       </Link>
-      <div className="grid gap-6 rounded-lg border border-gray-200 bg-white p-4 md:grid-cols-2">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="aspect-square w-full rounded-md object-cover"
-        />
-        <div className="space-y-4">
-          <p className="text-sm uppercase text-gray-500">{product.category}</p>
-          <h1 className="text-2xl font-bold">{product.name}</h1>
-          <p className="text-2xl font-semibold">{formatPrice(product.price)}</p>
-          <p className="text-gray-700">{product.description}</p>
+      <div className="grid gap-6 overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-4 shadow-[0_20px_65px_-42px_rgba(24,37,31,0.5)] md:grid-cols-2 md:gap-10 md:p-7">
+        <div className="overflow-hidden rounded-2xl bg-gray-100">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="aspect-square w-full object-cover"
+          />
+        </div>
+        <div className="flex flex-col items-start py-2 md:py-5">
+          <p className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand">{product.category}</p>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl">{product.name}</h1>
+          <p className="mt-4 text-3xl font-bold tracking-tight text-brand">{formatPrice(product.price)}</p>
+          <div className="my-6 h-px w-full bg-gray-100" />
+          <p className="text-base leading-7 text-gray-600">{product.description}</p>
+          <div className="mt-8 w-full">
           <AddToCartButton product={cartProduct} />
+          </div>
         </div>
       </div>
     </div>

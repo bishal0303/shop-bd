@@ -46,7 +46,11 @@ export default function AuthForm({ mode }) {
       const json = await res.json();
       if (!json.success) throw new Error(json.message);
       setUser(json.data);
-      router.push(next);
+      if (!isRegister && json.data.role === "admin") {
+        router.push("/admin/products");
+      } else {
+        router.push(next);
+      }
       router.refresh();
     } catch (err) {
       setError(err.message || "Something went wrong");
@@ -59,49 +63,66 @@ export default function AuthForm({ mode }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto max-w-sm space-y-4 rounded-lg border border-gray-200 bg-white p-6"
+      className="mx-auto max-w-md space-y-5 rounded-3xl border border-gray-200/80 bg-white p-6 shadow-[0_24px_70px_-42px_rgba(24,37,31,0.5)] sm:p-9"
     >
-      <h1 className="text-xl font-bold">{isRegister ? "Create account" : "Login"}</h1>
+      <div className="mb-2">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Welcome to ShopBD</p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-gray-950">
+          {isRegister ? "Create your account" : "Welcome back"}
+        </h1>
+        <p className="mt-1.5 text-sm leading-6 text-gray-500">
+          {isRegister ? "Join us to make your shopping experience easier." : "Sign in to continue to your account."}
+        </p>
+      </div>
 
       {isRegister && (
+        <label className="block space-y-1.5 text-sm font-medium text-gray-700">
+          <span>Name</span>
+          <input
+            type="text"
+            placeholder="Your name"
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-green-900/5"
+            required
+          />
+        </label>
+      )}
+      <label className="block space-y-1.5 text-sm font-medium text-gray-700">
+        <span>Email address</span>
         <input
-          type="text"
-          placeholder="Name"
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="w-full rounded-md border border-gray-300 px-3 py-2"
+          type="email"
+          placeholder="you@example.com"
+          value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-green-900/5"
           required
         />
-      )}
-      <input
-        type="email"
-        placeholder="Email"
-        value={form.email}
-        onChange={(e) => setForm({ ...form, email: e.target.value })}
-        className="w-full rounded-md border border-gray-300 px-3 py-2"
-        required
-      />
-      <input
-        type="password"
-        placeholder="Password"
-        value={form.password}
-        onChange={(e) => setForm({ ...form, password: e.target.value })}
-        className="w-full rounded-md border border-gray-300 px-3 py-2"
-        required
-      />
+      </label>
+      <label className="block space-y-1.5 text-sm font-medium text-gray-700">
+        <span>Password</span>
+        <input
+          type="password"
+          placeholder="Enter your password"
+          value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })}
+          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-green-900/5"
+          required
+        />
+      </label>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
       <button
         disabled={submitting}
-        className="w-full rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+        className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white shadow-sm shadow-green-900/15 hover:bg-brand-dark hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {submitting ? "Please wait..." : isRegister ? "Register" : "Login"}
+        {submitting ? "Please wait..." : isRegister ? "Create account" : "Sign in"}
       </button>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="border-t border-gray-100 pt-4 text-center text-sm text-gray-500">
         {isRegister ? "Already have an account? " : "No account yet? "}
-        <Link href={otherHref} className="text-blue-600 hover:underline">
+        <Link href={otherHref} className="font-semibold text-brand hover:text-brand-dark hover:underline">
           {isRegister ? "Login" : "Register"}
         </Link>
       </p>

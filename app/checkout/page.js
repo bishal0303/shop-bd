@@ -27,6 +27,12 @@ export default function CheckoutPage() {
     if (!authLoading && !user) router.replace("/login?next=/checkout");
   }, [authLoading, user, router]);
 
+  useEffect(() => {
+    if (!authLoading && user?.role === "admin") {
+      router.replace("/admin/products");
+    }
+  }, [authLoading, user, router]);
+
   // Prefill from profile
   useEffect(() => {
     if (user) {
@@ -40,18 +46,19 @@ export default function CheckoutPage() {
   }, [user]);
 
   if (authLoading || !ready || !user) {
-    return <p className="py-10 text-center text-gray-500">Loading...</p>;
+    return <p className="rounded-2xl border border-gray-200 bg-white py-16 text-center text-sm text-gray-500">Loading checkout...</p>;
   }
 
   if (user.role !== "customer") {
-    return <p className="py-10 text-center text-gray-500">Only customers can place orders.</p>;
+    return <p className="rounded-2xl border border-gray-200 bg-white py-16 text-center text-sm text-gray-500">Only customers can place orders.</p>;
   }
 
   if (items.length === 0) {
     return (
-      <div className="py-10 text-center">
-        <p className="text-gray-500">Your cart is empty.</p>
-        <Link href="/" className="mt-3 inline-block text-blue-600 hover:underline">
+      <div className="mx-auto max-w-xl rounded-3xl border border-gray-200 bg-white px-6 py-14 text-center shadow-sm">
+        <h1 className="text-2xl font-bold tracking-tight text-gray-950">Your cart is empty</h1>
+        <p className="mt-2 text-sm text-gray-500">Add some products before checking out.</p>
+        <Link href="/" className="mt-6 inline-flex rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark">
           Continue shopping
         </Link>
       </div>
@@ -94,31 +101,43 @@ export default function CheckoutPage() {
         type={type}
         value={form[name]}
         onChange={(e) => setForm({ ...form, [name]: e.target.value })}
-        className="w-full rounded-md border border-gray-300 px-3 py-2"
+        className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition focus:border-brand focus:bg-white focus:ring-4 focus:ring-green-900/5"
         required
       />
     </div>
   );
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-gray-200 bg-white p-4">
-        <h1 className="text-xl font-bold">Shipping address</h1>
+    <div className="space-y-7">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Almost there</p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight text-gray-950">Checkout</h1>
+        <p className="mt-1 text-sm text-gray-500">Add your delivery details and review your order.</p>
+      </div>
+      <div className="grid items-start gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:gap-7">
+      <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm sm:p-7">
+        <div>
+          <h2 className="text-lg font-bold text-gray-950">Shipping address</h2>
+          <p className="mt-1 text-sm text-gray-500">Where should we deliver your order?</p>
+        </div>
         {field("name", "Full name")}
         {field("phone", "Phone", "tel")}
         {field("address", "Address")}
         {field("city", "City")}
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
         <button
           disabled={submitting}
-          className="w-full rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+          className="w-full rounded-xl bg-brand px-4 py-3.5 font-semibold text-white shadow-sm shadow-green-900/15 hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting ? "Placing order..." : "Place order (Cash on Delivery)"}
         </button>
       </form>
 
-      <div className="h-fit space-y-3 rounded-lg border border-gray-200 bg-white p-4">
-        <h2 className="text-lg font-semibold">Order summary</h2>
+      <div className="h-fit space-y-4 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold text-gray-950">Order summary</h2>
+          <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">{items.length} items</span>
+        </div>
         <ul className="divide-y divide-gray-100 text-sm">
           {items.map((i) => (
             <li key={i.productId} className="flex justify-between py-2">
@@ -127,11 +146,12 @@ export default function CheckoutPage() {
             </li>
           ))}
         </ul>
-        <p className="flex justify-between border-t border-gray-200 pt-2 font-semibold">
+        <p className="flex justify-between border-t border-gray-100 pt-4 font-bold text-gray-950">
           <span>Subtotal</span>
           <span>{formatPrice(subtotal)}</span>
         </p>
         <p className="text-xs text-gray-500">Final total is confirmed by the server.</p>
+      </div>
       </div>
     </div>
   );

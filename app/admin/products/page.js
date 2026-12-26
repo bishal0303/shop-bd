@@ -19,66 +19,69 @@ export default async function AdminProductsPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Products ({products.length})</h2>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">Catalog</p>
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-gray-950">Products <span className="text-base font-medium text-gray-400">({products.length})</span></h2>
+        </div>
         <Link
           href="/admin/products/new"
-          className="rounded-md bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700"
+          className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark"
         >
           Add product
         </Link>
       </div>
 
-      {loadError && <p className="py-6 text-center text-red-600">{loadError}</p>}
+      {loadError && <p className="rounded-2xl border border-red-100 bg-red-50 py-12 text-center text-sm text-red-700">{loadError}</p>}
 
       {!loadError && products.length === 0 && (
-        <p className="py-6 text-center text-gray-500">No products yet.</p>
+        <p className="rounded-2xl border border-dashed border-gray-300 bg-white py-14 text-center text-sm text-gray-500">No products yet.</p>
       )}
 
       {products.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white shadow-sm">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-gray-600">
+            <thead className="bg-gray-50/80 text-xs uppercase tracking-wide text-gray-500">
               <tr>
-                <th className="px-3 py-2">Product</th>
-                <th className="px-3 py-2">Category</th>
-                <th className="px-3 py-2">Price</th>
-                <th className="px-3 py-2">Stock</th>
-                <th className="px-3 py-2">Status</th>
-                <th className="px-3 py-2 text-right">Actions</th>
+                <th className="px-4 py-3">Product</th>
+                <th className="px-4 py-3">Category</th>
+                <th className="px-4 py-3">Price</th>
+                <th className="px-4 py-3">Stock</th>
+                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {products.map((p) => {
                 const id = String(p._id);
                 return (
-                  <tr key={id}>
-                    <td className="px-3 py-2">
+                  <tr key={id} className="transition hover:bg-gray-50/70">
+                    <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <img
                           src={p.image}
                           alt={p.name}
-                          className="h-10 w-10 rounded object-cover"
+                          className="h-11 w-11 rounded-xl bg-gray-100 object-cover"
                         />
-                        <span className="font-medium">{p.name}</span>
+                        <span className="font-semibold text-gray-900">{p.name}</span>
                       </div>
                     </td>
-                    <td className="px-3 py-2 capitalize">{p.category}</td>
-                    <td className="px-3 py-2">{formatPrice(p.price)}</td>
-                    <td className="px-3 py-2">{p.stock}</td>
-                    <td className="px-3 py-2">
+                    <td className="px-4 py-3 capitalize text-gray-600">{p.category}</td>
+                    <td className="px-4 py-3 font-medium text-gray-900">{formatPrice(p.price)}</td>
+                    <td className="px-4 py-3 text-gray-600">{p.stock}</td>
+                    <td className="px-4 py-3">
                       {p.isActive ? (
-                        <span className="text-green-700">Active</span>
+                        <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">Active</span>
                       ) : (
-                        <span className="text-gray-500">Hidden</span>
+                        <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-500">Hidden</span>
                       )}
                     </td>
-                    <td className="px-3 py-2">
+                    <td className="px-4 py-3">
                       <div className="flex justify-end gap-2">
                         <Link
                           href={`/admin/products/${id}/edit`}
-                          className="rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-100"
+                          className="rounded-lg border border-gray-200 px-3 py-1.5 font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-50"
                         >
                           Edit
                         </Link>
